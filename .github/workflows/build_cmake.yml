@@ -38,7 +38,7 @@ jobs:
           }
 
     steps:
-    - uses: actions/checkout@v1
+    - uses: actions/checkout@v7
 
     - name: Download Ninja and CMake
       shell: cmake -P {0}
@@ -90,7 +90,7 @@ jobs:
         execute_process(COMMAND ${CMAKE_COMMAND} -E tar xvf ./ccache.tar.xz)
 
     - name: ccache cache files
-      uses: actions/cache@v1.1.0
+      uses: actions/cache@v6.1.0
       with:
         path: .ccache
         key: ${{ matrix.config.name }}-ccache-${{ github.sha }}
